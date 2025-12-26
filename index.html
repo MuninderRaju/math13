@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Pedagogy - Part 13</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #eceff1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #455a64, #607d8b); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #cfd8dc; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #b0bec5; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #455a64; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #eceff1; border-color: #455a64; }
+        #submit-btn { width: 100%; padding: 15px; background: #455a64; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #455a64; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #f5f7f8; border-radius: 5px; font-size: 0.95rem; color: #37474f; border: 1px dashed #455a64; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #455a64; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Pedagogy: Part 13</h1>
+        <p>Classroom Applications: Student & Teacher Centered (తరగతి గది అన్వయాలు)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #37474f; font-size: 1.2rem;">Time Left: 45:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Performance Summary</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. A teacher encourages students to find multiple ways to solve a math problem. This promotes: | ఉపాధ్యాయుడు ఒక సమస్యను పరిష్కరించడానికి విద్యార్థులను రకరకాల దారులను అన్వేషించమంటే, అది దేనిని ప్రోత్సహిస్తుంది?", options: ["Rote learning | బట్టీ పద్ధతి", "Divergent thinking | బహువిధ/విభిన్న ఆలోచన", "Strict discipline | కఠిన క్రమశిక్షణ", "Convergent thinking | ఏకముఖ ఆలోచన"], correct: 1, exp: "Solving one problem in multiple ways develops creativity and divergent thinking. | వివరణ: ఒక సమస్యను అనేక కోణాల్లో ఆలోచించడం సృజనాత్మకతను, విభిన్న ఆలోచనా ధోరణిని పెంపొందిస్తుంది." },
+        { q: "2. If a student consistently makes mistakes in decimal point placement, the teacher should: | ఒక విద్యార్థి దశాంశ బిందువును ఉంచడంలో నిరంతరం తప్పులు చేస్తుంటే, ఉపాధ్యాయుడు ఏమి చేయాలి?", options: ["Give more homework | ఎక్కువ హోంవర్క్ ఇవ్వాలి", "Provide remedial teaching using place value grid | స్థాన విలువల గ్రిడ్ ఉపయోగించి ఉపచార బోధన చేయాలి", "Punish the student | దండించాలి", "Ignore the mistake | నిర్లక్ష్యం చేయాలి"], correct: 1, exp: "Visual aids like place value grids help clarify conceptual errors in decimals. | వివరణ: దశాంశాల వంటి కాన్సెప్ట్ అర్థం కానప్పుడు దృశ్యోపకరణాల ద్వారా లోప నివారణ చేయాలి." },
+        { q: "3. Mathematics laboratory activities primarily help in: | గణిత ప్రయోగశాల కృత్యాలు ప్రధానంగా దేనికి సహాయపడతాయి?", options: ["Testing students | విద్యార్థులను పరీక్షించడానికి", "Developing abstract concepts through concrete experiences | మూర్త అనుభవాల ద్వారా అమూర్త భావనలను పెంపొందించడానికి", "Keeping students quiet | పిల్లలను నిశ్శబ్దంగా ఉంచడానికి", "None | ఏదీ కాదు"], correct: 1, exp: "Math labs bridge the gap between theory and practice using hands-on models. | వివరణ: ప్రయోగాలు చేయడం ద్వారా కంటికి కనిపించని గణిత సూత్రాలను సులభంగా అర్థం చేసుకోవచ్చు." },
+        { q: "4. The main role of a teacher in a Constructivist classroom is: | ఒక నిర్మితాత్మక తరగతి గదిలో ఉపాధ్యాయుని ప్రధాన పాత్ర ఏమిటి?", options: ["Lecturer | ఉపన్యాసకుడు", "Facilitator | మార్గదర్శకుడు/సహాయకారి", "Dictator | నియంత", "Passive observer | నిష్క్రియ పరిశీలకుడు"], correct: 1, exp: "In constructivism, the teacher facilitates learning while students build their own knowledge. | వివరణ: విద్యార్థులు స్వయంగా జ్ఞానాన్ని నిర్మించుకునేటప్పుడు ఉపాధ్యాయుడు ఒక సహాయకారిగా ఉండాలి." },
+        { q: "5. To introduce the concept of 'Fraction', a teacher should start with: | 'భిన్నం' అనే భావనను పరిచయం చేయడానికి ఉపాధ్యాయుడు దేనితో ప్రారంభించాలి?", options: ["Writing symbols like 1/2, 1/4 | 1/2, 1/4 వంటి గుర్తులను వ్రాయడం", "Showing real objects like an apple or paper divided into parts | ఆపిల్ లేదా కాగితాన్ని భాగాలుగా విభజించి చూపడం", "Defining numerator and denominator | లవం, హారం నిర్వచించడం", "None | ఏదీ కాదు"], correct: 1, exp: "Always move from concrete (real objects) to abstract (symbols). | వివరణ: ఎల్లప్పుడూ మూర్త (కనిపించేవి) నుండి అమూర్త భావనల వైపుకు బోధన సాగాలి." },
+        { q: "6. When a teacher asks students to create word problems from a given equation, it develops: | ఒక సమీకరణం ఇచ్చి దాని నుండి సమస్యలు (Story problems) తయారుచేయమంటే, విద్యార్థులలో ఏమి పెరుగుతుంది?", options: ["Copying skills", "Mathematical communication and understanding | గణిత భావ వ్యక్తీకరణ మరియు అవగాహన", "Writing speed", "None"], correct: 1, exp: "Creating problems shows a deep understanding of the underlying math concept. | వివరణ: సొంతంగా సమస్యలను సృష్టించడం వల్ల ఆ కాన్సెప్ట్ పై పూర్తి పట్టు, వ్యక్తీకరణ నైపుణ్యం పెరుగుతాయి." },
+        { q: "7. Collaborative learning in mathematics helps to: | గణితంలో సామూహిక/సహకార అభ్యసనం దేనికి తోడ్పడుతుంది?", options: ["Create competition | పోటీని పెంచడానికి", "Encourage peer interaction and problem-solving | సమవయస్కుల పరస్పర చర్చలు, సమస్య పరిష్కారానికి", "Increase teacher's work", "Reduce class time"], correct: 1, exp: "Students learn better when they discuss and solve problems together. | వివరణ: పిల్లలు ఒకరితో ఒకరు చర్చించుకోవడం వల్ల సందేహాలు తొలగి త్వరగా నేర్చుకుంటారు." },
+        { q: "8. A student says '8 + 5 = 12'. The teacher should: | ఒక విద్యార్థి '8 + 5 = 12' అని చెప్తే, ఉపాధ్యాయుడు ఏమి చేయాలి?", options: ["Say it's wrong | తప్పు అని చెప్పాలి", "Ask the student to count again using beads or fingers | పూసలు లేదా వేళ్లతో మళ్ళీ లెక్కించమని అడగాలి", "Ask another student to answer", "Ignore"], correct: 1, exp: "Immediate feedback with concrete counting helps self-correction. | వివరణ: ప్రత్యక్షంగా లెక్కించే అవకాశం ఇస్తే విద్యార్థి తన తప్పును తనే తెలుసుకోగలుగుతాడు." },
+        { q: "9. Brainstorming session in a math class is used for: | గణిత తరగతిలో 'మెదడుకు మేత' (Brainstorming) దేనికి వాడతారు?", options: ["Testing previous knowledge | పూర్వ జ్ఞానాన్ని పరీక్షించడానికి", "Generating creative ideas and solutions | సృజనాత్మక ఆలోచనలు, పరిష్కారాలను రాబట్టడానికి", "Maintaining silence", "Homework verification"], correct: 1, exp: "It allows students to express any idea without fear, leading to creative solutions. | వివరణ: ఒక సమస్యపై విద్యార్థుల నుండి రకరకాల కొత్త ఆలోచనలను రాబట్టడానికి ఇది ఉపయోగపడుతుంది." },
+        { q: "10. In a class, some students are gifted and some are slow learners. The best strategy is: | తరగతిలో తెలివైన వారు, వెనుకబడిన వారు ఉన్నప్పుడు ఉత్తమ వ్యూహం ఏది?", options: ["Focus only on gifted", "Differentiated instruction | వైవిధ్యభరిత బోధన (ప్రతి ఒక్కరి స్థాయిని బట్టి)", "Teach only basic math", "Ignore slow learners"], correct: 1, exp: "A teacher should adapt teaching methods to suit individual needs. | వివరణ: విద్యార్థుల వ్యక్తిగత భేదాలను గుర్తించి, వారి స్థాయికి తగ్గట్టుగా బోధనా పద్ధతులు మార్చుకోవాలి." },
+        { q: "11. 'Self-evaluation' in mathematics helps students to: | గణితంలో 'స్వీయ మూల్యాంకనం' విద్యార్థులకు ఎలా ఉపయోగపడుతుంది?", options: ["Cheat in exams", "Understand their own strengths and weaknesses | తమ బలాలు, బలహీనతలను తెలుసుకోవడానికి", "Waste time", "Show off to others"], correct: 1, exp: "It promotes meta-cognition, where students monitor their own learning. | వివరణ: తమకు ఏది వచ్చు, ఏది రాదో విద్యార్థులే తెలుసుకోవడం వల్ల అభ్యసనం మెరుగవుతుంది." },
+        { q: "12. Giving 'Project Work' in maths is aimed at: | గణితంలో 'ప్రాజెక్ట్ పనులు' ఇవ్వడం వల్ల ఉద్దేశ్యం ఏమిటి?", options: ["Giving work to parents", "Connecting math to real-life situations | గణితాన్ని నిత్య జీవితంతో అనుసంధానించడానికి", "Increasing marks", "Keeping children busy"], correct: 1, exp: "Projects help students see how math is used in the world around them. | వివరణ: తరగతి గదిలో నేర్చుకున్న అంశాలను బయట ప్రపంచంలో ఎలా వాడాలో ప్రాజెక్టుల ద్వారా తెలుస్తుంది." },
+        { q: "13. A teacher uses 'Mistakes' as a tool for: | ఉపాధ్యాయుడు విద్యార్థులు చేసే 'తప్పుల'ను దేనిగా వాడాలి?", options: ["Punishment", "Learning opportunity to understand thinking process | ఆలోచనా విధానాన్ని అర్థం చేసుకునే అభ్యాస అవకాశం", "Humiliation", "Reducing marks"], correct: 1, exp: "Mistakes provide insights into how a child is thinking and where the gap is. | వివరణ: తప్పులు చేయడం ద్వారా విద్యార్థి ఎక్కడ పొరపడుతున్నాడో గ్రహించి బోధనను మెరుగుపరుచుకోవచ్చు." },
+        { q: "14. Oral math drills are useful for improving: | మౌఖిక గణిత సాధన (Oral drills) దేనిని మెరుగుపరుస్తుంది?", options: ["Handwriting", "Computational speed and mental math | గణన వేగం మరియు మానసిక గణితం", "Drawing skills", "Reading speed"], correct: 1, exp: "Quick oral questions help students calculate faster in their mind. | వివరణ: నోటి లెక్కల వల్ల పెన్ను, పేపర్ వాడకుండా వేగంగా లెక్కించే సామర్థ్యం పెరుగుతుంది." },
+        { q: "15. 'Discovery method' makes the student a: | 'అన్వేషణ పద్ధతి' విద్యార్థిని ఒక ____ గా మారుస్తుంది.", options: ["Passive listener", "Active researcher/discoverer | క్రియాశీల అన్వేషకుడు", "Silent observer", "Note taker"], correct: 1, exp: "The student finds rules and solutions through their own investigation. | వివరణ: విద్యార్థి స్వయంగా అన్వేషించి విషయాలను తెలుసుకుంటాడు." },
+        { q: "16. Which strategy is best for teaching 'Data Handling'? | 'దత్తాంశ నిర్వహణ' బోధించడానికి ఏ వ్యూహం ఉత్తమం?", options: ["Lecture", "Conducting a survey in the school | పాఠశాలలో సర్వే నిర్వహించడం", "Reading textbook", "Memorizing formulas"], correct: 1, exp: "Practical data collection makes graphs and tables more meaningful. | వివరణ: విద్యార్థులు స్వయంగా సమాచారాన్ని సేకరిస్తే (సర్వే) దానిపై పూర్తి అవగాహన వస్తుంది." },
+        { q: "17. A teacher should give 'Open-ended questions' to: | ఉపాధ్యాయుడు 'స్వేచ్ఛా పూరణ ప్రశ్నలు' (Open-ended) ఎందుకు ఇవ్వాలి?", options: ["Test memory", "Encourage creative problem solving | సృజనాత్మక సమస్య పరిష్కారాన్ని ప్రోత్సహించడానికి", "Finish the class early", "Check spelling"], correct: 1, exp: "Open-ended questions have more than one correct way or answer, boosting creativity. | వివరణ: ఒకే ప్రశ్నకు రకరకాల సమాధానాలు వచ్చేలా ఉంటే పిల్లల ఆలోచనా శక్తి పెరుగుతుంది." },
+        { q: "18. Use of ICT (Computers/Apps) in math class helps to: | గణిత తరగతిలో ICT వాడకం దేనికి సహాయపడుతుంది?", options: ["Replace the teacher", "Visualize complex 3D shapes and patterns | క్లిష్టమైన 3D ఆకారాలను, మాదిరిలను చూడటానికి", "Play games only", "None"], correct: 1, exp: "Software like Geogebra helps visualize geometry and algebra dynamically. | వివరణ: కంప్యూటర్ సాఫ్ట్‌వేర్ ద్వారా క్లిష్టమైన ఆకారాలను అన్ని కోణాల్లో స్పష్టంగా చూడవచ్చు." },
+        { q: "19. If a student hates math, the teacher should: | ఒక విద్యార్థికి గణితం అంటే భయం/అసహ్యం ఉంటే, ఉపాధ్యాయుడు ఏమి చేయాలి?", options: ["Inform parents to take tuition", "Use math games and relatable examples | గణిత ఆటలు మరియు నిత్య జీవిత ఉదాహరణలు వాడాలి", "Ask the student to leave the class", "Force them to memorize"], correct: 1, exp: "Relatable and fun activities reduce 'Math Anxiety'. | వివరణ: భయాన్ని పోగొట్టడానికి ఆటల ద్వారా, సరదాగా బోధించాలి." },
+        { q: "20. Concept Mapping in mathematics is used for: | గణితంలో 'భావనా పటాలు' (Concept mapping) దేనికి వాడతారు?", options: ["Drawing pictures", "Showing logical links between different topics | వివిధ అంశాల మధ్య తార్కిక సంబంధాలను చూపడానికి", "Decorating the classroom", "None"], correct: 1, exp: "It helps students see how different concepts (like Ratio and Fraction) are related. | వివరణ: పాఠాల మధ్య గల సంబంధాన్ని ఒక చార్ట్ రూపంలో చూపిస్తే సులభంగా గుర్తుంటుంది." },
+        { q: "21. A teacher praises a student for a correct logical step, even if final answer is wrong. This is: | చివరి ఆన్సర్ తప్పైనా, చేసిన విధానం సరిగ్గా ఉన్నందుకు విద్యార్థిని మెచ్చుకోవడం:", options: ["Wrong practice", "Focusing on process rather than product | ఫలితం కంటే ప్రక్రియపై దృష్టి పెట్టడం", "Wasting time", "Favoritism"], correct: 1, exp: "Value the thinking process to build student confidence. | వివరణ: లెక్క చేసే విధానం (Process) నేర్చుకుంటే ఫలితం అదే వస్తుంది, కావున విధానాన్ని ప్రోత్సహించాలి." },
+        { q: "22. The best way to teach 'Symmetry' is through: | 'సౌష్టవం' అనే పాఠాన్ని బోధించడానికి ఉత్తమ మార్గం:", options: ["Lecture", "Paper folding and ink-blot activities | కాగితం మడత మరియు సిరా మరక కృత్యాలు", "Writing definitions", "None"], correct: 1, exp: "Hands-on folding shows symmetry perfectly. | వివరణ: కాగితాన్ని మడిచి చూపడం ద్వారా సౌష్టవం అంటే ఏంటో పిల్లలకు కళ్ళకు కట్టినట్లు అర్థమవుతుంది." },
+        { q: "23. Peer tutoring means: | 'పీర్ ట్యూటరింగ్' అనగా:", options: ["Principal teaching students", "Students teaching each other | విద్యార్థులు ఒకరికొకరు బోధించుకోవడం", "Parents teaching at home", "None"], correct: 1, exp: "Often students understand concepts better when explained by their peers. | వివరణ: తోటి విద్యార్థుల ద్వారా నేర్చుకోవడం వల్ల పిల్లలకు భయం ఉండదు, త్వరగా అర్థమవుతుంది." },
+        { q: "24. 'Math anxiety' can be reduced by: | 'గణిత భయం' (Math anxiety) దేనివల్ల తగ్గుతుంది?", options: ["Giving hard tests", "Creating a non-threatening environment | భయం లేని వాతావరణాన్ని కల్పించడం", "Competitive ranking", "None"], correct: 1, exp: "A supportive environment where mistakes are okay reduces anxiety. | వివరణ: తప్పులు చేసినా పర్వాలేదు అన్న ధైర్యాన్ని ఇస్తే భయం పోతుంది." },
+        { q: "25. Which is an example of an 'Authentic Task' in math? | గణితంలో 'నిజమైన కృత్యం' (Authentic Task) కు ఉదాహరణ ఏది?", options: ["Solving 50 sums from textbook", "Calculating the bill for a dummy grocery shop | డమ్మీ కిరాణా షాపులో బిల్లు లెక్కించడం", "Copying formulas 10 times", "None"], correct: 1, exp: "Authentic tasks mimic real-world math usage. | వివరణ: నిజ జీవితంలో గణితం ఎలా వాడతారో అదే పనిని తరగతిలో కృత్యంగా చేయాలి." },
+        { q: "26. To teach 'Probability', tossing a coin is a: | 'సంభావ్యత' బోధించడానికి నాణేన్ని ఎగురవేయడం ఒక:", options: ["Theoretical approach", "Experimental approach | ప్రయోగాత్మక విధానం", "Historical approach", "None"], correct: 1, exp: "Learning by performing an experiment. | వివరణ: ప్రత్యక్షంగా ప్రయోగం చేసి ఫలితాన్ని తెలుసుకోవడం." },
+        { q: "27. Using a 'Market-visit' to teach Profit and Loss is: | లాభనష్టాలు బోధించడానికి 'మార్కెట్ సందర్శన' చేయడం అనేది ఒక:", options: ["Waste of money", "Field trip / Community resource usage | క్షేత్ర పర్యటన / సామాజిక వనరుల వినియోగం", "Illegal activity", "None"], correct: 1, exp: "Direct observation in markets helps understand transaction math. | వివరణ: బయట సమాజంలో జరిగే లావాదేవీలను చూసి నేర్చుకోవడం వల్ల జ్ఞానం స్థిరపడుతుంది." },
+        { q: "28. If a student is gifted in math, the teacher should: | ఒక విద్యార్థి గణితంలో చాలా చురుగ్గా ఉంటే, ఉపాధ్యాయుడు ఏమి చేయాలి?", options: ["Give more of the same easy problems", "Give challenging and enrichment tasks | సవాలుతో కూడిన మరియు ఉన్నత స్థాయి కృత్యాలు ఇవ్వాలి", "Make them sit idle", "None"], correct: 1, exp: "Gifted students need stimulation to stay engaged. | వివరణ: చురుకైన విద్యార్థులకు వారి స్థాయికి తగ్గట్టుగా కొంచెం కష్టమైన లెక్కలు ఇవ్వాలి." },
+        { q: "29. Mathematical 'Language' should be: | గణిత 'భాష' ఎలా ఉండాలి?", options: ["Ambiguous", "Precise, clear and brief | ఖచ్చితంగా, స్పష్టంగా మరియు క్లుప్తంగా", "Very hard to understand", "None"], correct: 1, exp: "Clarity is key in mathematical communication. | వివరణ: గణితంలో వాడే పదాలు, సంకేతాలు చాలా స్పష్టంగా ఉండాలి." },
+        { q: "30. The primary purpose of 'Home work' in math is: | గణితంలో 'హోంవర్క్' యొక్క ప్రధాన ఉద్దేశ్యం ఏమిటి?", options: ["To punish students", "To practice and reinforce concepts learned in class | క్లాసులో నేర్చుకున్న విషయాలను సాధన చేసి స్థిరపరచుకోవడానికి", "To keep parents busy", "None"], correct: 1, exp: "Practice is essential for mastering mathematical skills. | వివరణ: నేర్చుకున్న అంశాలను మరల మరల సాధన చేయడం వల్ల అవి బాగా గుర్తుంటాయి." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Explanation / వివరణ:</strong><br>${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
